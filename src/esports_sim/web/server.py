@@ -4982,7 +4982,7 @@ def _season_stat_row(gs: GameState, pid: str, st: PlayerSeasonStats, tier: int) 
 
 
 def _analytics_view(gs: GameState) -> dict:
-    tier = staff_mod.analytics_tier(gs)
+    tier = staff_mod.analytics_tier(gs, gs.acting_team_id)
     nxt = (
         None
         if tier >= 3
