@@ -974,10 +974,11 @@ def analytics_tier_for(analyst: StaffMember | None, facility_level: int) -> int:
     return 0
 
 
-def analytics_tier(gs: GameState) -> int:
+def analytics_tier(gs: GameState, team_id: str | None = None) -> int:
     """0-3, from the analyst's quality plus the analytics suite facility.
     Score = analyst quality + 15/level; tiers at 1 / 55 / 95 — an average
     analyst alone reaches tier 1-2, elite-plus-suite reaches 3."""
-    return analytics_tier_for(
-        gs.staff.get("analyst"), gs.facilities.get("analytics_suite", 0)
-    )
+    team_id = team_id or gs.acting_team_id
+    analyst = gs.staff_by.get(team_id, {}).get("analyst")
+    facility_level = gs.facilities_by.get(team_id, {}).get("analytics_suite", 0)
+    return analytics_tier_for(analyst, facility_level)
